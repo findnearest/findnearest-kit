@@ -1,5 +1,5 @@
 <!--
-  One location in a ResultsLayout: a header row (number, name, status badge, distance) that opens
+  One location in a ResultsLayout: a header row (number, name with its status line and badge under it, distance) that opens
   the card, and a body with the alert lines, the app's own content and a "View profile" link.
   The app turns its data into these plain props (and formats the distance with
   `formatDistance`); the card knows nothing about hours rules or URLs.
@@ -102,21 +102,26 @@
 		<span class="fn-card-number">{number}</span>
 		<span class="fn-card-heading">
 			<h3 class="fn-card-title">{title}</h3>
-			{#if status}
-				<!-- data-nosnippet: a search engine that runs scripts must not quote a time-of-day status -->
-				<span class="fn-card-status" data-tone={status.tone} data-nosnippet>{status.text}</span>
+			<!-- The badge sits under the name, not beside it, so it never steals the name's width -->
+			{#if status || badge}
+				<span class="fn-card-meta">
+					{#if status}
+						<!-- data-nosnippet: a search engine that runs scripts must not quote a time-of-day status -->
+						<span class="fn-card-status" data-tone={status.tone} data-nosnippet>{status.text}</span>
+					{/if}
+					{#if badge}
+						<span class="fn-status-badge" data-severity={badge.severity}>
+							{#if badge.critical}
+								{@render icon('triangle')}
+							{:else if badge.severity === 'info'}
+								{@render icon('info')}
+							{/if}
+							{badge.text}
+						</span>
+					{/if}
+				</span>
 			{/if}
 		</span>
-		{#if badge}
-			<span class="fn-status-badge" data-severity={badge.severity}>
-				{#if badge.critical}
-					{@render icon('triangle')}
-				{:else if badge.severity === 'info'}
-					{@render icon('info')}
-				{/if}
-				{badge.text}
-			</span>
-		{/if}
 		<span class="fn-card-distance">{distance}</span>
 	</button>
 
