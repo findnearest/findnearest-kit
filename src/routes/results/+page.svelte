@@ -27,7 +27,8 @@
 			name: 'Taree Service Centre',
 			meters: 61_000,
 			severity: 'info',
-			badge: { text: 'Hours change', severity: 'info' },
+			badge: { text: 'Upcoming closure', severity: 'info' },
+			status: { text: 'Closed · opens tomorrow 8:30am', tone: 'closed' },
 			alerts: [{ severity: 'info', label: 'Fri', text: 'Closes at 2pm' }]
 		},
 		{
@@ -95,6 +96,7 @@
 				distance={formatDistance(s.meters)}
 				severity={s.severity}
 				badge={s.badge}
+				status={'status' in s ? s.status : null}
 				alerts={[...s.alerts]}
 				profileHref="#profile-{s.uid}"
 				profileLabel="service centre"
