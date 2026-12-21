@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Demo for AccountBlock and AccountMenu with the kit's base CSS. Not packaged.
-	import '$lib/styles/fn.css';
-	import { AccountBlock, AccountMenu, themeState } from '$lib/index.js';
+	import '#lib/styles/fn.css';
+	import { AccountBlock, AccountMenu, themeState } from '#lib/index.js';
 
 	let signOuts = $state(0);
 	let debug = $state(false);

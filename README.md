@@ -70,20 +70,23 @@ or the system setting). Every token switches; `color-scheme` follows. The switch
 <UpdateBanner appName="Centrelinker" />
 ```
 
-with SvelteKit polling for new builds in `svelte.config.js`:
+with SvelteKit polling for new builds. On SvelteKit 3, in `vite.config.ts`:
 
 ```js
-kit: { version: { pollInterval: 60_000 } }
+sveltekit({ version: { pollInterval: 60_000 } })
 ```
 
-It also checks `/_app/version.json` (past the HTTP cache) whenever the tab comes back to the front,
-because a phone pauses the poll's timer in the background.
+On SvelteKit 2, in `svelte.config.js`: `kit: { version: { pollInterval: 60_000 } }`.
+
+It also asks SvelteKit to check (`updated.check()`) whenever the tab comes back to the front,
+because a phone pauses the poll's timer in the background. SvelteKit 3 does that itself too.
 
 When either sees a newer build, a dark pill appears at the bottom centre: "A new version of
 {appName} is available", a Reload button and a dismiss button. It never reloads by itself, so
 nobody loses a half-finished edit. In dev the build version never changes, so it never shows.
 
-- Needs SvelteKit 2.12 or later (`$app/state`) and the base CSS: its colours are the kit tokens
+- Works on SvelteKit 2.12 or later and SvelteKit 3 (it only uses `updated` from `$app/state`).
+  Needs the base CSS: its colours are the kit tokens
   (`bg-inverse`, `on-solid`, `primary-600`, `warning-300`), so it follows dark mode.
 - `show` forces it on or off, for demos and tests (`bun run dev`, then `/update-banner`).
 

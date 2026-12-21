@@ -2,7 +2,7 @@
 	// Demo for ResultsLayout + ResultCard as a client site uses them: no base CSS, the parent
 	// site's CSS (a Tailwind-style `*` reset, a call-to-action `button {}` rule) in a `captured` layer
 	// between the kit's look and frame layers, and an optional unlayered override. Not packaged.
-	import { ResultCard, ResultsLayout, formatDistance, type ResultsLayoutMode } from '$lib/index.js';
+	import { ResultCard, ResultsLayout, formatDistance, type ResultsLayoutMode } from '#lib/index.js';
 
 	const sample = [
 		{ uid: 'a1', name: 'Kempsey Service Centre', meters: 850, severity: null, badge: null, alerts: [] },
