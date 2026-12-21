@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Demo for UpdateBanner with the kit's base CSS, in both modes. Not packaged.
-	import '$lib/styles/fn.css';
-	import { UpdateBanner } from '$lib/index.js';
+	import '#lib/styles/fn.css';
+	import { UpdateBanner } from '#lib/index.js';
 
 	let dark = $state(false);
 	let key = $state(0);

@@ -1,18 +1,16 @@
 <!--
   "New version available" prompt, the house standard for every FindNearest SvelteKit app.
-  When SvelteKit's version poll (svelte.config.js `kit.version.pollInterval`) sees a newer build,
-  `updated.current` turns true and this dark pill appears at the bottom centre with a Reload
-  button. It never reloads by itself, so nobody loses a half-finished edit; dismissing hides it
-  until the next page load. In dev the build version never changes, so it never shows there.
+  When SvelteKit sees a newer build (its version poll, `version.pollInterval`), `updated.current`
+  turns true and this dark pill appears at the bottom centre with a Reload button. It never
+  reloads by itself, so nobody loses a half-finished edit; dismissing hides it until the next page
+  load. In dev the build version never changes, so it never shows there. Works on SvelteKit 2.12+
+  and 3: it only uses `updated` from `$app/state`, which both have.
 
   Colours are kit tokens only (needs the base CSS): the pill is bg-inverse (surface-900 light,
   surface-600 dark) with on-solid text; the icon is warning-300, which clears 3:1 on both.
 -->
 <script lang="ts">
 	import { updated } from '$app/state';
-	import { dev, version } from '$app/environment';
-	import { base } from '$app/paths';
-	import { hasNewerBuild } from './version-check.js';
 
 	interface Props {
 		/** The app's name, as it reads in the message: "A new version of {appName} is available". */
@@ -25,15 +23,13 @@
 
 	let dismissed = $state(false);
 
-	// Kit's poll alone never showed this on an iPhone: its 60s timer pauses while the browser is
-	// in the background, and its fetch can get a cached version.json. So also check, past the
-	// cache, the moment the tab comes back to the front.
-	let stale = $state(false);
-
-	async function checkNow() {
-		if (dev || stale || dismissed || show !== undefined || document.visibilityState !== 'visible') return;
-		// shortcut: assumes the default appDir '_app', which every house app uses; read config.kit.appDir if one changes it
-		if (await hasNewerBuild(`${base}/_app/version.json`, version)) stale = true;
+	// Kit's poll alone never showed this on an iPhone: its timer pauses while the browser is in
+	// the background. So also check the moment the tab comes back to the front. SvelteKit 3 does
+	// this itself on focus and visibility; this covers SvelteKit 2 and back/forward-cache restores.
+	// updated.check() is a no-op in dev and reads the app's own version.json path.
+	function checkNow() {
+		if (dismissed || show !== undefined || document.visibilityState !== 'visible') return;
+		void updated.check();
 	}
 
 	$effect(() => {
@@ -45,7 +41,7 @@
 		};
 	});
 
-	let visible = $derived((show ?? (updated.current || stale)) && !dismissed);
+	let visible = $derived((show ?? updated.current) && !dismissed);
 </script>
 
 {#if visible}

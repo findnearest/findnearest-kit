@@ -6,7 +6,7 @@
 		geocoderSearch,
 		type GeocoderResult,
 		type SearchFn
-	} from '$lib/index.js';
+	} from '#lib/index.js';
 
 	const live = geocoderSearch({ endpoint: '/geocoder/search', country: 'AU' });
 

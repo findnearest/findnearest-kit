@@ -2,7 +2,7 @@
 	// Demo for CategoryFilter as a client site uses it: the parent site's CSS (a centred section,
 	// a call-to-action `button {}` rule) in a `captured` layer between the kit's look and frame
 	// layers, and the parent's own button classes passed in. Sample data only. Not packaged.
-	import { CategoryFilter, defaultSelection, type FilterGroup } from '$lib/index.js';
+	import { CategoryFilter, defaultSelection, type FilterGroup } from '#lib/index.js';
 
 	const range: FilterGroup[] = [
 		{
